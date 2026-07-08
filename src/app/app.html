@@ -1,16 +1,18 @@
 <h2>To-Do List</h2>
 
 <div>
-  <input type="text" (input)= "title.set($event.target.value)" placeholder="enter task" >
-  <button>Add Task</button>
+  <input type="text" [value]="title()" (input)= "title.set($event.target.value)" placeholder="enter task" >
+  <button (click)="addTask()">Add Task</button>
 </div>
 <ul>
-  @for(task of tasks();track task.id){
+  @for(task of tasks();track $index){
       <li class="listElement">
-        <span>{{task.id+1}}</span>
+        <span>{{$index+1}}</span>
         <span>{{task.title}}</span>
         <span><button>Delete</button></span>
         <span><button>Update</button></span>
       </li>
+    } @empty{
+      <span>no Task Found</span>
     }
 </ul>
